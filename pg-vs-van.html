@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>카드단말기(VAN) vs 온라인 PG 수수료 비교 계산기 | PG비교소</title>
+  <meta name="description" content="같은 카드매출이라도 매장 카드단말기(VAN)와 온라인 PG의 수수료는 다릅니다. 연매출 구간과 월 카드매출을 넣으면 오프라인 우대수수료와 PG 수수료, 월·연간 차액을 바로 비교합니다. 배달앱·QR결제·키오스크·테이블오더 적용 기준과 단말기 약정 주의사항 포함." />
+  <meta name="keywords" content="PG VAN 차이, 카드단말기 수수료, 온라인 PG 수수료, 오프라인 카드수수료, 영세 우대수수료, 테이블오더 수수료, QR결제 수수료, 카드단말기 약정" />
+  <link rel="canonical" href="https://pg-compare.salesfather.workers.dev/pg-vs-van.html" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="PG비교소" />
+  <meta property="og:title" content="카드단말기(VAN) vs 온라인 PG 수수료 비교" />
+  <meta property="og:description" content="매장 결제와 온라인 결제, 같은 매출인데 수수료는 얼마나 다를까? 월·연간 차액을 바로 계산." />
+  <meta property="og:url" content="https://pg-compare.salesfather.workers.dev/pg-vs-van.html" />
+  <meta property="og:image" content="https://pg-compare.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google AdSense: 승인 후 아래 주석 해제 + ca-pub ID 교체
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ol { list-style: decimal; padding-left: 1.25rem; }
+    .guide li + li { margin-top: .25rem; }
+    .ad-slot:empty { display: none; }
+  </style>
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "카드단말기(VAN) vs 온라인 PG 수수료 비교 계산기",
+    "url": "https://pg-compare.salesfather.workers.dev/pg-vs-van.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://pg-compare.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "PG vs 단말기", "item": "https://pg-compare.salesfather.workers.dev/pg-vs-van.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "같은 카드인데 왜 온라인 결제 수수료가 더 비싼가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "매장 카드단말기는 사업자가 카드사와 직접 가맹점 계약을 맺어 카드사 우대수수료가 그대로 적용됩니다. 온라인 PG는 PG사가 대표 가맹점이 되어 결제창 운영, 정산 대행, 환불·미배송 위험 부담, 부정거래 관리 비용을 더해 받기 때문에 수수료율이 더 높습니다. 또한 카드사 가맹점 수수료는 부가세가 붙지 않지만 PG 수수료에는 부가세 10%가 붙습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "테이블오더나 키오스크 결제는 어느 수수료가 적용되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "결제가 어떤 방식으로 승인되는지에 따라 다릅니다. 테이블오더·키오스크에 카드 리더기가 연결되어 매장 가맹점 번호로 승인되면 카드사 우대수수료가 적용되고, 고객 휴대폰으로 QR을 찍어 온라인 결제창에서 결제하면 PG 수수료가 적용되는 경우가 많습니다. 도입 전에 어느 가맹점 번호로 승인되는지 반드시 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "배달앱으로 받은 주문은 어떤 수수료가 붙나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "배달앱에서 고객이 앱으로 결제한 주문은 매장 카드단말기를 거치지 않고 배달앱의 결제 시스템으로 처리되므로, 매장 우대수수료가 아니라 배달앱의 결제정산 수수료가 적용됩니다. 만나서 결제하는 주문을 매장 단말기로 받으면 매장 카드수수료가 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "무료 카드단말기를 준다는데 괜찮을까요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "단말기 기기값이 무료여도 3~5년 약정과 월 관리비, 중도 해지 위약금이 함께 붙는 경우가 많습니다. 약정 기간, 월 비용, 해지 시 남은 기간 비용 청구 여부, 고장 시 교체 조건을 계약서로 확인하고 다른 업체 조건과 비교하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "오프라인 카드 수수료도 영세·중소 우대를 받나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "받습니다. 2026년 기준 연매출 3억 원 이하 영세가맹점은 신용카드 0.40%·체크카드 0.15%, 3억~30억 원 중소가맹점은 신용카드 1.00~1.45%·체크카드 0.75~1.15%의 우대수수료율이 적용되며, 반기마다 다시 선정됩니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-xs font-extrabold text-white">PG</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">PG비교소</span>
+      </a>
+      <nav class="hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex" aria-label="주요 메뉴">
+        <a href="index.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG 계산기</a>
+        <a href="bad-pg-checklist.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">악덕PG 판별기</a>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG사별 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute left-0 top-full w-44 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="toss-payments.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">가이드 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute right-0 top-full w-48 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="simple-pay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+    <!-- 모바일 메뉴 -->
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden">
+      <div class="mx-auto max-w-5xl space-y-5 px-4 py-4 text-[15px]">
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">계산·진단</p>
+          <a href="index.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🧮 PG 수수료 계산기</a>
+          <a href="bad-pg-checklist.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🚨 악덕PG 판별기</a>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">PG사별 정보</p>
+          <div class="grid grid-cols-2">
+            <a href="toss-payments.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">가이드</p>
+          <div class="grid grid-cols-2">
+            <a href="simple-pay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
+          <a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <span>가이드</span><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">PG vs 단말기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">🏪 카드단말기(VAN) vs 💻 온라인 PG 수수료 비교</h1>
+      <p class="mt-3 text-slate-600">같은 카드매출이라도 매장 단말기로 받을 때와 온라인 PG로 받을 때 수수료가 다릅니다. 매출 구간과 월 카드매출을 넣으면 <b>월·연간 차액</b>을 바로 계산합니다.</p>
+
+      <!-- ADSENSE_SLOT: top (계산기 상단) -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">연매출 구간</span>
+              <select id="tier" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+                <option value="0">영세 (~3억)</option><option value="1">중소1 (3~5억)</option><option value="2">중소2 (5~10억)</option><option value="3">중소3 (10~30억)</option><option value="4">일반 (30억~)</option>
+              </select></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 카드매출</span>
+              <div class="relative"><input id="sales" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-12 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="1,500" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">만원</span></div></label>
+          </div>
+
+          <div>
+            <div class="mb-1.5 flex items-baseline justify-between">
+              <span class="text-sm font-medium text-slate-700">체크카드 비중 <span class="text-xs font-normal text-slate-400">(단말기 계산용)</span></span>
+              <span class="num text-sm text-slate-500">신용 <b id="creditLbl" class="text-slate-800">70</b>% · 체크 <b id="checkLbl" class="text-slate-800">30</b>%</span>
+            </div>
+            <input id="checkPct" type="range" min="0" max="100" step="5" value="30" class="w-full accent-brand-600" aria-label="체크카드 비중" />
+          </div>
+
+          <label id="generalWrap" class="hidden"><span class="mb-1.5 block text-sm font-medium text-slate-700">일반가맹점 단말기 수수료율</span>
+            <div class="relative"><input id="generalRate" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="2.2" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span></div>
+            <span class="mt-1 block text-xs text-slate-400">카드사별로 다릅니다. 카드사 안내값을 넣으세요.</span></label>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">비교할 온라인 PG</span>
+            <select id="pg" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"></select></label>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">단말기 월 관리비·임대료 (선택)</span>
+            <div class="relative"><input id="termFee" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="0" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+
+          <div class="rounded-xl bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-500">
+            <b class="text-slate-700">단말기(카드사 가맹점 수수료)</b>는 부가세 면세, <b class="text-slate-700">PG 수수료</b>는 VAT 10% 별도입니다. 비교는 실제 차감액(PG는 VAT 포함) 기준입니다.
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-slate-800 p-4 text-white shadow-sm">
+              <p class="text-xs text-slate-300">🏪 카드단말기 (월)</p>
+              <p id="rVan" class="num mt-1 text-xl font-bold">0원</p>
+              <p id="rVanSub" class="num mt-1 text-[11px] text-slate-300"></p>
+            </div>
+            <div class="rounded-2xl bg-brand-900 p-4 text-white shadow-sm">
+              <p class="text-xs text-brand-200">💻 온라인 PG (월, VAT 포함)</p>
+              <p id="rPg" class="num mt-1 text-xl font-bold">0원</p>
+              <p id="rPgSub" class="num mt-1 text-[11px] text-brand-200"></p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 shadow-sm">
+            <p class="text-sm text-rose-800">온라인 PG가 더 내는 금액</p>
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-3"><p id="rDiffM" class="num text-2xl font-bold text-rose-800">0원</p><p class="text-sm text-rose-700">/ 월</p></div>
+            <p class="mt-1 text-sm text-rose-800">연간 <b id="rDiffY" class="num">0원</b> · 요율 차이 <b id="rDiffP" class="num">0%p</b></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">계산 내역</h2>
+            <div id="detailRows"></div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <h2 class="px-5 pt-5 font-semibold text-slate-900">구간별 요율 비교</h2>
+            <div class="overflow-x-auto p-3">
+              <table class="num w-full whitespace-nowrap text-sm">
+                <thead><tr class="text-left text-xs text-slate-500"><th class="px-1.5 py-2 font-medium">구간</th><th class="px-1.5 py-2 text-right font-medium">단말기 신용/체크</th><th class="px-1.5 py-2 text-right font-medium">PG 범위</th></tr></thead>
+                <tbody id="tierTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADSENSE_SLOT: middle (결과 하단·본문 상단) -->
+      <div class="ad-slot my-8" data-ad-position="middle"></div>
+
+      <!-- ===== 본문 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">왜 온라인 PG 수수료가 더 비쌀까?</h2>
+          <p>매장 카드단말기는 사업자가 <strong>카드사와 직접 가맹점 계약</strong>을 맺고, VAN사는 결제 승인 신호만 중계합니다. 그래서 정부가 정한 영세·중소 우대수수료(영세 신용 0.40%·체크 0.15%)가 거의 그대로 적용됩니다. 반면 온라인 PG는 PG사가 카드사의 대표 가맹점이 되고 쇼핑몰은 그 아래 하위가맹점으로 들어가는 구조라, 카드사 수수료 위에 PG사의 비용이 더해집니다. 그 결과 같은 구간이라도 온라인이 <strong>1%포인트 안팎 더 비싼</strong> 경우가 많습니다.</p>
+          <div class="mt-3 grid gap-3 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-semibold text-slate-900">PG 수수료에 더해지는 비용</h3>
+              <ul class="mt-2 text-sm leading-6">
+                <li><b>결제망·결제창 운영:</b> 온라인 결제창, 간편결제 연동, 보안 인증(3D Secure 등) 시스템 운영비</li>
+                <li><b>정산 대행:</b> 수많은 하위가맹점의 매출을 모아 나눠 정산하는 업무</li>
+                <li><b>위험 부담:</b> 미배송·환불·차지백이 생기면 PG가 먼저 책임지는 구조라 손실 위험 비용이 반영</li>
+                <li><b>부가 서비스:</b> 가상계좌, 에스크로(구매안전), 부정거래 탐지 등</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-semibold text-slate-900">부가세 차이도 큽니다</h3>
+              <p class="mt-2 text-sm leading-6">카드사 가맹점 수수료는 금융 용역으로 <b>부가세가 붙지 않지만</b>, PG 수수료는 결제대행 용역이라 <b>부가세 10%가 별도</b>로 붙습니다. 일반과세자는 이 부가세를 매입세액으로 공제받을 수 있지만, 간이과세자·면세사업자는 사실상 비용이 되므로 실제 차이는 요율 차이보다 더 커집니다.</p>
+            </div>
+          </div>
+          <div class="mt-3 rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+            단말기 수수료 = 신용카드 매출 × 신용 우대율 + 체크카드 매출 × 체크 우대율 (부가세 없음)<br />
+            PG 수수료(VAT 포함) = 카드매출 × PG 요율 × 1.1<br />
+            <strong>월 차액 = PG 수수료(VAT 포함) − (단말기 수수료 + 단말기 월 비용)</strong>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">배달앱·QR결제·키오스크·테이블오더는 어느 쪽?</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr class="bg-slate-100"><th class="border border-slate-200 px-3 py-2 text-left">결제 방식</th><th class="border border-slate-200 px-3 py-2 text-left">적용되는 수수료</th></tr></thead>
+              <tbody>
+                <tr><td class="border border-slate-200 px-3 py-2">매장 카드단말기·POS</td><td class="border border-slate-200 px-3 py-2">카드사 우대수수료 (단말기 방식)</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">키오스크·테이블오더 (카드 리더기 꽂기·대기)</td><td class="border border-slate-200 px-3 py-2">매장 가맹점 번호로 승인되면 <b>카드사 우대수수료</b></td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">테이블 QR → 고객 휴대폰 결제창</td><td class="border border-slate-200 px-3 py-2">온라인 결제창을 쓰면 <b>PG 수수료</b>가 적용되는 경우가 많음</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">간편결제 현장결제 (QR·바코드)</td><td class="border border-slate-200 px-3 py-2">간편결제사의 오프라인 결제수수료 (결제수단별로 다름)</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">배달앱 앱결제</td><td class="border border-slate-200 px-3 py-2">배달앱의 결제정산 수수료 (매장 단말기와 무관)</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">배달 ‘만나서 카드결제’</td><td class="border border-slate-200 px-3 py-2">매장 카드단말기 수수료</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">핵심은 <strong>“어느 가맹점 번호로 승인되느냐”</strong>입니다. 테이블오더·키오스크 업체와 계약할 때 결제가 매장 단말기 가맹점으로 승인되는지, 업체의 PG 가맹점으로 승인되는지 꼭 물어보세요. 같은 매출이라도 연간 수백만 원 차이가 날 수 있습니다.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">계산 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 영세 카페, 카드 월 1,500만 원</h3>
+              <ul class="text-sm leading-6">
+                <li>단말기: 신용 1,050만 × 0.40% + 체크 450만 × 0.15% = <strong>48,750원</strong></li>
+                <li>온라인 PG 1.6%: 240,000원 + VAT = <strong>264,000원</strong></li>
+                <li>월 215,250원 → <strong>연 2,583,000원</strong> 차이</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 중소2 식당이 QR 테이블오더로 전부 결제받는다면</h3>
+              <ul class="text-sm leading-6">
+                <li>카드 월 3,000만 원 (체크 20%)</li>
+                <li>단말기 방식: 2,400만 × 1.15% + 600만 × 0.90% = <strong>330,000원</strong></li>
+                <li>PG 2.3% 방식: 690,000원 + VAT = <strong>759,000원</strong></li>
+                <li>월 429,000원 → <strong>연 5,148,000원</strong> 차이</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">카드단말기 약정, 이것만은 확인하세요</h2>
+          <ul>
+            <li><b>“단말기 무료”의 조건:</b> 기기값이 무료여도 3~5년 약정과 월 관리비가 붙는 경우가 많습니다. 약정 기간 전체 비용으로 비교하세요.</li>
+            <li><b>중도 해지 위약금:</b> 폐업·이전 때 남은 기간 관리비를 한꺼번에 청구하는지, 위약금 상한이 있는지 확인하세요.</li>
+            <li><b>리스 vs 렌탈:</b> 리스는 금융 계약이라 해지가 어렵고 신용정보에 남을 수 있습니다. 계약서에 ‘리스’가 들어가 있는지 확인하세요.</li>
+            <li><b>끼워팔기 주의:</b> 단말기 계약에 온라인 PG, POS, 인터넷 등을 묶어 약정을 늘리는 경우가 있습니다. 필요한 것만 따로 계약하세요.</li>
+          </ul>
+          <p class="mt-3">계약 조건이 불안하다면 <a href="bad-pg-checklist.html" class="text-brand-600 underline">악덕PG 판별기</a>로 위험 조항을 점검해 보세요.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 같은 카드인데 왜 온라인 결제 수수료가 더 비싼가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">매장 카드단말기는 사업자가 카드사와 직접 가맹점 계약을 맺어 카드사 우대수수료가 그대로 적용됩니다. 온라인 PG는 PG사가 대표 가맹점이 되어 결제창 운영, 정산 대행, 환불·미배송 위험 부담, 부정거래 관리 비용을 더해 받기 때문에 수수료율이 더 높습니다. 또한 카드사 가맹점 수수료는 부가세가 붙지 않지만 PG 수수료에는 부가세 10%가 붙습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 테이블오더나 키오스크 결제는 어느 수수료가 적용되나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">결제가 어떤 방식으로 승인되는지에 따라 다릅니다. 테이블오더·키오스크에 카드 리더기가 연결되어 매장 가맹점 번호로 승인되면 카드사 우대수수료가 적용되고, 고객 휴대폰으로 QR을 찍어 온라인 결제창에서 결제하면 PG 수수료가 적용되는 경우가 많습니다. 도입 전에 어느 가맹점 번호로 승인되는지 반드시 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 배달앱으로 받은 주문은 어떤 수수료가 붙나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">배달앱에서 고객이 앱으로 결제한 주문은 매장 카드단말기를 거치지 않고 배달앱의 결제 시스템으로 처리되므로, 매장 우대수수료가 아니라 배달앱의 결제정산 수수료가 적용됩니다. 만나서 결제하는 주문을 매장 단말기로 받으면 매장 카드수수료가 적용됩니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 무료 카드단말기를 준다는데 괜찮을까요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">단말기 기기값이 무료여도 3~5년 약정과 월 관리비, 중도 해지 위약금이 함께 붙는 경우가 많습니다. 약정 기간, 월 비용, 해지 시 남은 기간 비용 청구 여부, 고장 시 교체 조건을 계약서로 확인하고 다른 업체 조건과 비교하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 오프라인 카드 수수료도 영세·중소 우대를 받나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">받습니다. 2026년 기준 연매출 3억 원 이하 영세가맹점은 신용카드 0.40%·체크카드 0.15%, 3억~30억 원 중소가맹점은 신용카드 1.00~1.45%·체크카드 0.75~1.15%의 우대수수료율이 적용되며, 반기마다 다시 선정됩니다. 온라인 쪽 환급 원리는 <a href="refund-guide.html" class="text-brand-600 underline">영중소 환급 가이드</a>를 참고하세요.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          단말기 수수료는 금융위원회가 발표한 2026년 영세·중소가맹점 우대수수료율을, 온라인 PG 수수료는 PG비교소 메인 계산기의 2026년 표준·제휴 참고치를 사용했습니다. 일반가맹점 수수료, 간편결제·배달앱·테이블오더 업체의 실제 수수료는 계약에 따라 다르며, 부가세 처리는 과세유형에 따라 달라질 수 있습니다. 정확한 조건은 카드사·PG사·결제 서비스 업체의 안내와 계약서로 확인하세요.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div>
+          <p class="font-bold text-slate-800">PG비교소</p>
+          <p class="mt-1 leading-6">소상공인·온라인 사업자를 위한<br />PG 수수료 비교·계약 점검 도구</p>
+        </div>
+        <nav aria-label="계산·진단">
+          <p class="mb-2 font-semibold text-slate-700">계산·진단</p>
+          <ul class="space-y-1.5">
+            <li><a href="index.html" class="hover:text-slate-800">PG 수수료 계산기</a></li>
+            <li><a href="bad-pg-checklist.html" class="hover:text-slate-800">악덕PG 판별기</a></li>
+            <li><a href="refund-guide.html" class="hover:text-slate-800">영중소 환급</a></li>
+            <li><a href="pg-vs-van.html" class="hover:text-slate-800">PG vs 단말기</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="PG사별 정보">
+          <p class="mb-2 font-semibold text-slate-700">PG사별·결제수단</p>
+          <ul class="space-y-1.5">
+            <li><a href="toss-payments.html" class="hover:text-slate-800">토스페이먼츠</a></li>
+            <li><a href="kg-inicis.html" class="hover:text-slate-800">KG이니시스</a></li>
+            <li><a href="nhn-kcp.html" class="hover:text-slate-800">NHN KCP</a></li>
+            <li><a href="nicepay.html" class="hover:text-slate-800">나이스페이</a></li>
+            <li><a href="simple-pay.html" class="hover:text-slate-800">간편결제</a></li>
+            <li><a href="virtual-account.html" class="hover:text-slate-800">가상계좌·기타</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="사이트 정보">
+          <p class="mb-2 font-semibold text-slate-700">사이트 정보</p>
+          <ul class="space-y-1.5">
+            <li><a href="about.html" class="hover:text-slate-800">소개</a></li>
+            <li><a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a></li>
+            <li><a href="terms.html" class="hover:text-slate-800">이용약관</a></li>
+            <li><a href="contact.html" class="hover:text-slate-800">문의</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mt-8 text-xs leading-relaxed text-slate-400">PG비교소는 특정 PG사와 제휴·대리 관계가 없는 정보 제공 사이트입니다. 표시된 수수료는 공개 자료·제휴 조건을 바탕으로 한 참고치이며, 실제 요율과 계약 조건은 업종·매출·심사 결과에 따라 달라집니다. 계약 전 각 PG사의 공식 안내와 계약서를 반드시 확인하세요.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> PG비교소. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    /* ===== 공통: 모바일 메뉴 + 현재 페이지 표시 ===== */
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      const here = (location.pathname.split('/').pop() || 'index.html');
+      document.querySelectorAll('a[data-nav]').forEach((a) => {
+        if (a.getAttribute('href') === here) { a.classList.add('text-brand-700', 'font-semibold', 'bg-brand-50'); a.setAttribute('aria-current', 'page'); }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    /* ===== 오프라인 카드 우대수수료 (2026, 부가세 면세, %) ===== */
+    const VAN = [
+      { credit: 0.40, check: 0.15 }, { credit: 1.00, check: 0.75 }, { credit: 1.15, check: 0.90 }, { credit: 1.45, check: 1.15 }, null, // 일반: 입력값
+    ];
+    /* ===== 온라인 PG 참고치 (VAT 별도, %) — index.html과 동일 ===== */
+    const PGS = [
+      { name: 'KG이니시스', rates: [1.6, 2.2, 2.3, 2.6, 3.15] },
+      { name: '헥토파이낸셜', rates: [1.6, 2.2, 2.4, 2.6, 2.9] },
+      { name: '토스페이먼츠', rates: [1.9, 2.6, 2.8, 3.0, 3.2] },
+      { name: 'NHN KCP', rates: [1.92, 2.52, 2.67, 2.92, 3.5] },
+      { name: '나이스페이', rates: [2.3, 2.8, 2.9, 3.1, 3.2] },
+      { name: '카카오페이', rates: [1.7, 2.3, 2.45, 2.7, 3.2] },
+    ];
+    const TIER_NAMES = ['영세', '중소1', '중소2', '중소3', '일반'];
+    const avgRate = (t) => Math.round(PGS.reduce((s, p) => s + p.rates[t], 0) / PGS.length * 100) / 100;
+
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-brand-700' : 'text-slate-900'}">${value}</span>
+      </div>`;
+
+    function renderPgOptions() {
+      const t = Number($('tier').value), cur = $('pg').value || 'min';
+      const minR = Math.min(...PGS.map((p) => p.rates[t])), maxR = Math.max(...PGS.map((p) => p.rates[t]));
+      $('pg').innerHTML = `<option value="min">최저 요율 PG (${minR}%)</option><option value="avg">6개 PG 평균 (${avgRate(t)}%)</option><option value="max">최고 요율 PG (${maxR}%)</option>`
+        + PGS.map((p, i) => `<option value="${i}">${p.name} (${p.rates[t]}%)</option>`).join('');
+      $('pg').value = cur;
+    }
+    function pgRate(t) {
+      const v = $('pg').value;
+      if (v === 'min') return Math.min(...PGS.map((p) => p.rates[t]));
+      if (v === 'max') return Math.max(...PGS.map((p) => p.rates[t]));
+      if (v === 'avg') return avgRate(t);
+      return PGS[Number(v)].rates[t];
+    }
+
+    function update() {
+      const t = Number($('tier').value), sales = val('sales') * 1e4, checkPct = Number($('checkPct').value);
+      $('creditLbl').textContent = 100 - checkPct; $('checkLbl').textContent = checkPct;
+      $('generalWrap').classList.toggle('hidden', t !== 4); $('generalWrap').classList.toggle('block', t === 4);
+
+      const v = VAN[t] || { credit: val('generalRate'), check: val('generalRate') };
+      const checkSales = sales * checkPct / 100, creditSales = sales - checkSales;
+      const vanFee = creditSales * v.credit / 100 + checkSales * v.check / 100;
+      const term = val('termFee');
+      const vanTotal = vanFee + term;
+      const vanEff = sales > 0 ? vanFee / sales * 100 : 0;
+
+      const r = pgRate(t);
+      const pg = sales * r / 100, pgVat = pg * 1.1;
+      const diff = pgVat - vanTotal;
+
+      $('rVan').textContent = won(vanTotal);
+      $('rVanSub').textContent = `실효 ${vanEff.toFixed(2)}% · 부가세 없음`;
+      $('rPg').textContent = won(pgVat);
+      $('rPgSub').textContent = `${r}% · VAT 별도 ${won(pg)}`;
+      $('rDiffM').textContent = diff >= 0 ? won(diff) : `−${won(-diff)}`;
+      $('rDiffY').textContent = diff >= 0 ? won(diff * 12) : `−${won(-diff * 12)}`;
+      $('rDiffP').textContent = `${(r * 1.1 - vanEff).toFixed(2)}%p (VAT 포함 기준)`;
+
+      $('detailRows').innerHTML =
+        row('단말기 신용카드', won(creditSales * v.credit / 100), { sub: `(${won(creditSales)} × ${v.credit}%)` })
+        + row('단말기 체크카드', won(checkSales * v.check / 100), { sub: `(${won(checkSales)} × ${v.check}%)` })
+        + (term ? row('단말기 월 관리비', won(term)) : '')
+        + row('단말기 합계 (월)', won(vanTotal), { strong: true })
+        + row('PG 수수료 (VAT 별도)', won(pg), { sub: `(${r}%)` })
+        + row('부가세 10%', won(pgVat - pg))
+        + row('PG 합계 (월, VAT 포함)', won(pgVat), { strong: true })
+        + row('연간 차액', diff >= 0 ? `PG가 ${won(diff * 12)} 더 냄` : `단말기가 ${won(-diff * 12)} 더 냄`);
+
+      $('tierTable').innerHTML = TIER_NAMES.map((n, i) => {
+        const vv = VAN[i], on = i === t;
+        const pr = PGS.map((p) => p.rates[i]);
+        return `<tr class="border-t border-slate-100 ${on ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-700'}">
+          <td class="px-1.5 py-2">${n}${on ? ' ✓' : ''}</td>
+          <td class="px-1.5 py-2 text-right">${vv ? `${vv.credit.toFixed(2)}% / ${vv.check.toFixed(2)}%` : '카드사별 개별'}</td>
+          <td class="px-1.5 py-2 text-right">${Math.min(...pr)}~${Math.max(...pr)}%</td></tr>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('input[data-num], input[data-dec]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        if (el.hasAttribute('data-num')) { const raw = el.value.replace(/[^0-9]/g, ''); el.value = raw ? Number(raw).toLocaleString('ko-KR') : ''; }
+        else el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        update();
+      });
+    });
+    $('tier').addEventListener('change', () => { renderPgOptions(); update(); });
+    $('pg').addEventListener('change', update);
+    $('checkPct').addEventListener('input', update);
+    renderPgOptions();
+    update();
+  </script>
+</body>
+</html>

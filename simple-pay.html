@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>간편결제 수수료 비교 계산기 - 네이버페이·카카오페이·토스페이·페이코 | PG비교소</title>
+  <meta name="description" content="월 간편결제 매출과 연매출 구간, 결제유형(카드 연동 / 머니·포인트)을 넣으면 네이버페이(주문형·결제형)·카카오페이·토스페이·페이코의 월 수수료(VAT 별도·포함)와 연간 비용을 비교합니다. 주문형과 결제형 차이, 머니 결제 수수료가 다른 이유까지 정리." />
+  <meta name="keywords" content="간편결제 수수료, 네이버페이 수수료, 네이버페이 주문형 결제형, 카카오페이 수수료, 토스페이 수수료, 페이코 수수료, 카카오머니 수수료, 간편결제 비교" />
+  <link rel="canonical" href="https://pg-compare.salesfather.workers.dev/simple-pay.html" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="PG비교소" />
+  <meta property="og:title" content="간편결제 수수료 비교 - 네이버페이·카카오페이·토스페이·페이코" />
+  <meta property="og:description" content="카드 연동 결제와 머니 결제, 간편결제 4사 수수료를 월·연간으로 비교하세요." />
+  <meta property="og:url" content="https://pg-compare.salesfather.workers.dev/simple-pay.html" />
+  <meta property="og:image" content="https://pg-compare.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google AdSense: 승인 후 아래 주석 해제 + ca-pub ID 교체
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ol { list-style: decimal; padding-left: 1.25rem; }
+    .guide li + li { margin-top: .25rem; }
+    .ad-slot:empty { display: none; }
+  </style>
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "간편결제 수수료 비교 계산기",
+    "url": "https://pg-compare.salesfather.workers.dev/simple-pay.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://pg-compare.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "간편결제", "item": "https://pg-compare.salesfather.workers.dev/simple-pay.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "네이버페이 주문형과 결제형은 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주문형은 고객이 네이버페이 버튼을 눌러 네이버 쪽 주문서에서 주문과 결제를 함께 처리하는 방식으로, 주문 관리까지 네이버가 맡는 대신 주문관리 성격의 수수료가 포함됩니다. 결제형은 쇼핑몰 자체 주문서에서 결제수단 중 하나로 네이버페이를 선택하는 방식입니다. 또한 네이버쇼핑을 통해 유입된 주문에는 결제수수료와 별도로 매출연동수수료가 붙을 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "카드 연동 결제와 머니·포인트 결제 수수료가 다른 이유는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "카드 연동 결제는 카드사 가맹점 수수료에 영세·중소 우대가 적용되므로 매출 구간에 따라 요율이 달라집니다. 반면 머니·포인트 같은 선불 결제는 간편결제사가 충전·운영 비용과 적립 혜택 비용을 직접 부담하는 구조라 별도 요율이 적용되며, 업체에 따라 매출 규모와 관계없이 일률적인 수수료를 받는 경우도 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간편결제를 꼭 넣어야 하나요? 수수료가 더 비싼데요.",
+        "acceptedAnswer": { "@type": "Answer", "text": "간편결제는 카드 번호 입력 없이 몇 번의 터치로 결제가 끝나 모바일 결제 이탈을 줄이는 효과가 있습니다. 수수료가 조금 더 들더라도 구매 전환이 늘면 전체 이익이 커질 수 있으므로, 결제수단별 매출 비중과 전환율을 함께 보고 판단하는 것이 좋습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간편결제사의 실제 수수료는 어디서 확인하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "금융당국의 공시 가이드라인에 따라 주요 간편결제사는 결제수단별·가맹점 규모별 결제수수료율을 각 사 홈페이지에 정기적으로 공시하고 있습니다. 계약 전에는 각 사의 공시 자료와 가맹점 관리자 화면의 실제 적용 요율을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "PG를 통해 간편결제를 붙이면 수수료가 이중으로 나가나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "PG를 통해 간편결제를 연동하면 보통 PG사 계약 하나로 정산을 받지만, 일부 간편결제는 PG 기본 요율에 추가 수수료가 붙거나 간편결제사와 별도 계약이 필요할 수 있습니다. 이용 중인 PG의 결제수단별 요율표에서 간편결제 항목을 따로 확인하세요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-xs font-extrabold text-white">PG</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">PG비교소</span>
+      </a>
+      <nav class="hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex" aria-label="주요 메뉴">
+        <a href="index.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG 계산기</a>
+        <a href="bad-pg-checklist.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">악덕PG 판별기</a>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG사별 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute left-0 top-full w-44 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="toss-payments.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">가이드 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute right-0 top-full w-48 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="simple-pay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+    <!-- 모바일 메뉴 -->
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden">
+      <div class="mx-auto max-w-5xl space-y-5 px-4 py-4 text-[15px]">
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">계산·진단</p>
+          <a href="index.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🧮 PG 수수료 계산기</a>
+          <a href="bad-pg-checklist.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🚨 악덕PG 판별기</a>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">PG사별 정보</p>
+          <div class="grid grid-cols-2">
+            <a href="toss-payments.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">가이드</p>
+          <div class="grid grid-cols-2">
+            <a href="simple-pay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
+          <a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <span>가이드</span><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">간편결제</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">📱 간편결제 수수료 비교 계산기</h1>
+      <p class="mt-3 text-slate-600">월 간편결제 매출과 결제유형을 넣으면 <b>네이버페이(주문형·결제형)·카카오페이·토스페이·페이코</b>의 예상 수수료를 VAT 별도·포함으로 비교합니다.</p>
+
+      <!-- ADSENSE_SLOT: top (계산기 상단) -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="mt-6 rounded-2xl bg-white p-5 shadow-lg md:p-6">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 간편결제 매출</span>
+            <div class="relative"><input id="sales" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-12 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="1,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">만원</span></div></label>
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">연매출 구간</span>
+            <select id="tier" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+              <option value="0">영세 (3억 원 이하)</option><option value="1">중소1 (3억~5억)</option><option value="2">중소2 (5억~10억)</option><option value="3">중소3 (10억~30억)</option><option value="4">일반 (30억 초과·신규)</option>
+            </select></label>
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-slate-700">결제유형</span>
+            <div id="typeBtns" class="grid grid-cols-2 gap-2">
+              <button type="button" data-t="card" class="h-12 rounded-xl border px-2 text-sm font-semibold leading-tight">신용카드 연동</button>
+              <button type="button" data-t="money" class="h-12 rounded-xl border px-2 text-sm font-semibold leading-tight">머니·포인트</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="mt-4 flex items-start gap-2 text-sm text-slate-700">
+          <input id="linkFee" type="checkbox" class="mt-0.5 h-5 w-5 accent-brand-600" />
+          <span>네이버쇼핑 유입 주문 포함 (주문형에 매출연동수수료 <input id="linkRate" class="num mx-1 h-7 w-12 rounded border border-slate-300 px-1 text-right text-sm" inputmode="decimal" value="2" />% 추가)</span>
+        </label>
+
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-500">
+          <span><b class="text-slate-700">VAT 별도</b> = 공시·안내 요율 기준</span>
+          <span><b class="text-slate-700">VAT 포함</b> = 실제 차감액 (× 1.1)</span>
+          <span id="estNote" class="text-amber-700"></span>
+        </div>
+
+        <div id="results" class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+
+        <details class="mt-4 rounded-xl border border-slate-200">
+          <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-slate-700">
+            <span>요율 직접 수정 (공시·견적 값으로 비교)</span><span class="text-slate-400">⌄</span>
+          </summary>
+          <div class="border-t border-slate-200 p-3">
+            <p class="mb-2 px-1 text-xs text-slate-500">현재 구간·결제유형의 요율(%)을 바꾸면 바로 다시 계산됩니다. 새로고침하면 기본값으로 돌아갑니다.</p>
+            <div id="editRows" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ADSENSE_SLOT: middle (결과 하단·본문 상단) -->
+      <div class="ad-slot my-8" data-ad-position="middle"></div>
+
+      <!-- ===== 본문 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">간편결제 4사 요율 참고치 (VAT 별도)</h2>
+          <div class="overflow-x-auto">
+            <table class="num w-full border-collapse text-sm">
+              <thead><tr class="bg-slate-100"><th class="border border-slate-200 px-3 py-2 text-left">간편결제</th><th class="border border-slate-200 px-3 py-2 text-left">카드 연동</th><th class="border border-slate-200 px-3 py-2 text-left">머니·포인트</th><th class="border border-slate-200 px-3 py-2 text-left">계좌이체</th></tr></thead>
+              <tbody>
+                <tr><td class="border border-slate-200 px-3 py-2">네이버페이 (주문형·결제형)</td><td class="border border-slate-200 px-3 py-2">1.7%~3.4%</td><td class="border border-slate-200 px-3 py-2">3.4%</td><td class="border border-slate-200 px-3 py-2">1.5%</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">카카오페이</td><td class="border border-slate-200 px-3 py-2">1.7%~3.2% (표준 1.8%~3.4%)</td><td class="border border-slate-200 px-3 py-2">3.2%~3.4%</td><td class="border border-slate-200 px-3 py-2">-</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">토스페이</td><td class="border border-slate-200 px-3 py-2">1.8%~3.4%</td><td class="border border-slate-200 px-3 py-2">3.4%</td><td class="border border-slate-200 px-3 py-2">-</td></tr>
+                <tr><td class="border border-slate-200 px-3 py-2">페이코</td><td class="border border-slate-200 px-3 py-2">1.8%~3.4%</td><td class="border border-slate-200 px-3 py-2">공시 확인</td><td class="border border-slate-200 px-3 py-2">1.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-2 text-sm text-slate-500">범위의 낮은 값은 영세, 높은 값은 일반 구간 기준입니다. 계산기에서 중소1~3 구간은 범위를 균등하게 나눈 추정치를 쓰므로, 정확한 값은 각 사 공시 자료로 확인해 ‘요율 직접 수정’에 넣어 주세요.</p>
+          <div class="mt-3 rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+            월 수수료(VAT 별도) = 월 간편결제 매출 × 결제유형별 요율<br />
+            네이버페이 주문형 + 네이버쇼핑 유입 = 결제수수료 + 매출연동수수료<br />
+            <strong>연간 비용 = 월 수수료 × 1.1 × 12</strong>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">네이버페이 주문형 vs 결제형</h2>
+          <div class="grid gap-3 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-semibold text-slate-900">주문형</h3>
+              <p class="mt-1 text-sm leading-6">상품 상세에서 ‘네이버페이 구매’ 버튼을 누르면 네이버 주문서로 넘어가 주문·결제가 함께 처리됩니다. 고객은 네이버 아이디만으로 회원가입 없이 구매하고, 주문·배송 관리도 네이버페이센터에서 할 수 있습니다. 대신 결제수수료에 주문관리 성격의 비용이 포함되고, 네이버쇼핑을 통해 들어온 주문에는 <b>매출연동수수료</b>가 따로 붙을 수 있습니다.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-semibold text-slate-900">결제형</h3>
+              <p class="mt-1 text-sm leading-6">쇼핑몰 자체 주문서에서 카드·계좌이체와 나란히 ‘네이버페이’를 결제수단으로 고르는 방식입니다. 회원·주문 데이터가 쇼핑몰에 쌓이고 결제만 네이버페이가 처리합니다. 자체 회원 관리와 재구매 마케팅을 중시하는 쇼핑몰에 맞습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">카드 결제와 머니 결제 수수료가 다른 이유</h2>
+          <p>간편결제에 <strong>카드를 연동해 결제</strong>하면, 그 안에는 카드사 가맹점 수수료가 들어 있습니다. 카드사 수수료는 법에 따라 영세·중소 가맹점에 우대 요율이 적용되므로 간편결제 카드 수수료도 매출 구간별로 달라집니다.</p>
+          <p class="mt-3">반면 <strong>머니·포인트 같은 선불 결제</strong>는 간편결제사가 충전 계좌 운영, 송금·인출, 적립 혜택 같은 비용을 직접 부담하는 구조라 카드와 다른 요율이 적용됩니다. 금융당국은 선불 결제수수료에도 영세·중소 우대를 적용하도록 업계에 요청해 왔고 대부분의 업체가 구간별로 책정하고 있지만, 일부는 가맹점 규모와 관계없이 일률적인 수수료를 받습니다. 그래서 <strong>영세 사업자일수록 머니 결제 비중이 높으면 수수료 부담이 커질 수 있습니다.</strong> 계산기에서 결제유형을 바꿔 차이를 확인해 보세요.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">전환율과 수수료, 균형 잡는 법</h2>
+          <ul>
+            <li><b>간편결제는 전환율 도구:</b> 모바일에서 카드 번호를 입력하는 단계가 사라져 결제 이탈이 줄어듭니다. 수수료 0.1~0.5%p 차이보다 전환율 몇 % 상승이 더 큰 이익이 되는 경우가 많습니다.</li>
+            <li><b>고객층에 맞는 간편결제 우선:</b> 네이버쇼핑 유입이 많다면 네이버페이, 20~30대 모바일 고객이 많다면 카카오페이·토스페이처럼 고객이 이미 쓰는 결제수단을 먼저 붙이세요.</li>
+            <li><b>결제수단별 매출 비중 점검:</b> 매달 결제수단별 매출과 수수료를 뽑아 보고, 머니 결제 비중이 높다면 계좌이체·카드 혜택으로 유도하는 방법도 검토하세요.</li>
+            <li><b>PG 기본 요율도 함께:</b> 간편결제는 대부분 PG를 통해 연동되므로 PG 요율과 간편결제 추가 수수료를 함께 봐야 합니다. <a href="index.html" class="text-brand-600 underline">PG 수수료 비교 계산기</a>를 참고하세요.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">계산 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 영세 쇼핑몰, 간편결제 월 1,000만 원 (카드 연동)</h3>
+              <ul class="text-sm leading-6">
+                <li>1.7% 요율: 월 170,000원 (VAT 포함 187,000원)</li>
+                <li>1.8% 요율: 월 180,000원 (VAT 포함 198,000원)</li>
+                <li>요율 0.1%p 차이 → 연 <strong>132,000원</strong> 차이</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 같은 매출이 머니 결제라면</h3>
+              <ul class="text-sm leading-6">
+                <li>머니 3.4%: 월 340,000원 (VAT 포함 374,000원)</li>
+                <li>카드 연동 1.7% 대비 월 <strong>187,000원</strong> 더 부담</li>
+                <li>연간으로는 <strong>2,244,000원</strong> 차이</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 네이버페이 주문형과 결제형은 무엇이 다른가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">주문형은 고객이 네이버페이 버튼을 눌러 네이버 쪽 주문서에서 주문과 결제를 함께 처리하는 방식으로, 주문 관리까지 네이버가 맡는 대신 주문관리 성격의 수수료가 포함됩니다. 결제형은 쇼핑몰 자체 주문서에서 결제수단 중 하나로 네이버페이를 선택하는 방식입니다. 또한 네이버쇼핑을 통해 유입된 주문에는 결제수수료와 별도로 매출연동수수료가 붙을 수 있습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 카드 연동 결제와 머니·포인트 결제 수수료가 다른 이유는 무엇인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">카드 연동 결제는 카드사 가맹점 수수료에 영세·중소 우대가 적용되므로 매출 구간에 따라 요율이 달라집니다. 반면 머니·포인트 같은 선불 결제는 간편결제사가 충전·운영 비용과 적립 혜택 비용을 직접 부담하는 구조라 별도 요율이 적용되며, 업체에 따라 매출 규모와 관계없이 일률적인 수수료를 받는 경우도 있습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 간편결제를 꼭 넣어야 하나요? 수수료가 더 비싼데요.</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">간편결제는 카드 번호 입력 없이 몇 번의 터치로 결제가 끝나 모바일 결제 이탈을 줄이는 효과가 있습니다. 수수료가 조금 더 들더라도 구매 전환이 늘면 전체 이익이 커질 수 있으므로, 결제수단별 매출 비중과 전환율을 함께 보고 판단하는 것이 좋습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 간편결제사의 실제 수수료는 어디서 확인하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">금융당국의 공시 가이드라인에 따라 주요 간편결제사는 결제수단별·가맹점 규모별 결제수수료율을 각 사 홈페이지에 정기적으로 공시하고 있습니다. 계약 전에는 각 사의 공시 자료와 가맹점 관리자 화면의 실제 적용 요율을 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. PG를 통해 간편결제를 붙이면 수수료가 이중으로 나가나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">PG를 통해 간편결제를 연동하면 보통 PG사 계약 하나로 정산을 받지만, 일부 간편결제는 PG 기본 요율에 추가 수수료가 붙거나 간편결제사와 별도 계약이 필요할 수 있습니다. 이용 중인 PG의 결제수단별 요율표에서 간편결제 항목을 따로 확인하세요.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          PG비교소는 각 간편결제사와 제휴·대리 관계가 없습니다. 표시된 요율은 공개 자료를 바탕으로 정리한 범위형 참고치이며, 중소1~3 구간 요율은 범위를 균등하게 나눈 추정치입니다. 간편결제사의 수수료는 수시로 인하·지원 정책이 바뀌므로 계약 전 각 사 홈페이지의 결제수수료 공시와 가맹점 관리자 화면을 반드시 확인하세요.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div>
+          <p class="font-bold text-slate-800">PG비교소</p>
+          <p class="mt-1 leading-6">소상공인·온라인 사업자를 위한<br />PG 수수료 비교·계약 점검 도구</p>
+        </div>
+        <nav aria-label="계산·진단">
+          <p class="mb-2 font-semibold text-slate-700">계산·진단</p>
+          <ul class="space-y-1.5">
+            <li><a href="index.html" class="hover:text-slate-800">PG 수수료 계산기</a></li>
+            <li><a href="bad-pg-checklist.html" class="hover:text-slate-800">악덕PG 판별기</a></li>
+            <li><a href="refund-guide.html" class="hover:text-slate-800">영중소 환급</a></li>
+            <li><a href="pg-vs-van.html" class="hover:text-slate-800">PG vs 단말기</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="PG사별 정보">
+          <p class="mb-2 font-semibold text-slate-700">PG사별·결제수단</p>
+          <ul class="space-y-1.5">
+            <li><a href="toss-payments.html" class="hover:text-slate-800">토스페이먼츠</a></li>
+            <li><a href="kg-inicis.html" class="hover:text-slate-800">KG이니시스</a></li>
+            <li><a href="nhn-kcp.html" class="hover:text-slate-800">NHN KCP</a></li>
+            <li><a href="nicepay.html" class="hover:text-slate-800">나이스페이</a></li>
+            <li><a href="simple-pay.html" class="hover:text-slate-800">간편결제</a></li>
+            <li><a href="virtual-account.html" class="hover:text-slate-800">가상계좌·기타</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="사이트 정보">
+          <p class="mb-2 font-semibold text-slate-700">사이트 정보</p>
+          <ul class="space-y-1.5">
+            <li><a href="about.html" class="hover:text-slate-800">소개</a></li>
+            <li><a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a></li>
+            <li><a href="terms.html" class="hover:text-slate-800">이용약관</a></li>
+            <li><a href="contact.html" class="hover:text-slate-800">문의</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mt-8 text-xs leading-relaxed text-slate-400">PG비교소는 특정 PG사와 제휴·대리 관계가 없는 정보 제공 사이트입니다. 표시된 수수료는 공개 자료·제휴 조건을 바탕으로 한 참고치이며, 실제 요율과 계약 조건은 업종·매출·심사 결과에 따라 달라집니다. 계약 전 각 PG사의 공식 안내와 계약서를 반드시 확인하세요.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> PG비교소. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    /* ===== 공통: 모바일 메뉴 + 현재 페이지 표시 ===== */
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      const here = (location.pathname.split('/').pop() || 'index.html');
+      document.querySelectorAll('a[data-nav]').forEach((a) => {
+        if (a.getAttribute('href') === here) { a.classList.add('text-brand-700', 'font-semibold', 'bg-brand-50'); a.setAttribute('aria-current', 'page'); }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    /* ===== 간편결제 요율 범위 (VAT 별도, %) — [영세, 일반] / 변경 시 여기만 수정 =====
+       중소1~3은 범위를 4등분한 추정치로 자동 계산 */
+    const PAYS = [
+      { id: 'naverO', name: '네이버페이 주문형', color: 'bg-green-500', card: [1.7, 3.4], money: [3.4, 3.4], order: true },
+      { id: 'naverP', name: '네이버페이 결제형', color: 'bg-green-500', card: [1.7, 3.4], money: [3.4, 3.4] },
+      { id: 'kakao',  name: '카카오페이',       color: 'bg-yellow-400', card: [1.7, 3.2], money: [3.2, 3.4] },
+      { id: 'toss',   name: '토스페이',         color: 'bg-sky-500', card: [1.8, 3.4], money: [3.4, 3.4] },
+      { id: 'payco',  name: '페이코',           color: 'bg-red-500', card: [1.8, 3.4], money: null },
+    ];
+    const TIER_NAMES = ['영세', '중소1', '중소2', '중소3', '일반'];
+    const rateAt = (range, tier) => range ? Math.round((range[0] + (range[1] - range[0]) * tier / 4) * 100) / 100 : null;
+
+    /* ===== 유틸 ===== */
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+
+    let type = 'card', overrides = {};
+    const key = (id, tier) => `${id}|${type}|${tier}`;
+
+    function update() {
+      document.querySelectorAll('#typeBtns button').forEach((b) => {
+        const on = b.dataset.t === type;
+        b.className = `h-12 rounded-xl border px-2 text-sm font-semibold leading-tight transition ${on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-300'}`;
+      });
+      const tier = Number($('tier').value), sales = toNum($('sales').value) * 1e4;
+      const linkOn = $('linkFee').checked, linkRate = toNum($('linkRate').value);
+      const estimated = tier >= 1 && tier <= 3;
+      $('estNote').textContent = estimated ? '※ 중소 구간 요율은 범위 내 추정치입니다' : '';
+
+      const rows = PAYS.map((p) => {
+        const base = rateAt(p[type], tier);
+        const o = overrides[key(p.id, tier)];
+        const rate = o != null ? o : base;
+        if (rate == null) return { p, rate: null };
+        const extra = p.order && linkOn ? linkRate : 0;
+        const total = rate + extra;
+        const monthly = sales * total / 100, monthlyVat = monthly * 1.1;
+        const isEst = o == null && estimated && p[type][0] !== p[type][1];
+        return { p, rate, extra, total, monthly, monthlyVat, yearly: monthlyVat * 12, isEst, edited: o != null };
+      });
+      const valid = rows.filter((r) => r.rate != null);
+      const min = Math.min(...valid.map((r) => r.yearly)), max = Math.max(...valid.map((r) => r.yearly));
+      const sorted = [...valid].sort((a, b) => a.yearly - b.yearly).concat(rows.filter((r) => r.rate == null));
+
+      $('results').innerHTML = sorted.map((r) => {
+        if (r.rate == null) return `
+          <div class="rounded-2xl border border-dashed border-slate-200 bg-white p-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full ${r.p.color}"></span><b class="text-slate-700">${r.p.name}</b></div>
+            <p class="mt-2">머니·포인트 요율은 공시 자료에서 확인이 필요합니다. ‘요율 직접 수정’에 값을 넣으면 비교에 포함됩니다.</p></div>`;
+        const best = Math.abs(r.yearly - min) < 0.5 && valid.length > 1;
+        const barW = max > 0 ? Math.max(r.yearly / max * 100, 2) : 0;
+        return `
+        <div class="rounded-2xl border ${best ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'} bg-white p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="h-3 w-3 rounded-full ${r.p.color}"></span><h3 class="font-bold text-slate-900">${r.p.name}</h3>
+              ${best ? '<span class="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-white">최저가</span>' : ''}
+              ${r.isEst ? '<span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">추정</span>' : ''}
+              ${r.edited ? '<span class="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">수정값</span>' : ''}
+            </div>
+            <span class="num shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-sm font-bold text-slate-800">${r.total.toFixed(2).replace(/\.?0+$/, '')}%</span>
+          </div>
+          <div class="num mt-3 grid grid-cols-3 gap-2 text-sm">
+            <div><p class="text-[11px] text-slate-400">월 (VAT 별도)</p><p class="font-semibold text-slate-800">${won(r.monthly)}</p></div>
+            <div><p class="text-[11px] text-slate-400">월 (VAT 포함)</p><p class="font-semibold text-slate-800">${won(r.monthlyVat)}</p></div>
+            <div><p class="text-[11px] text-slate-400">연간 (VAT 포함)</p><p class="font-bold ${best ? 'text-emerald-700' : 'text-brand-700'}">${won(r.yearly)}</p></div>
+          </div>
+          <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${best ? 'bg-emerald-500' : 'bg-brand-500'}" style="width:${barW}%"></div></div>
+          ${r.extra ? `<p class="mt-2 text-[11px] text-slate-400">결제수수료 ${r.rate}% + 매출연동수수료 ${r.extra}%</p>` : ''}
+        </div>`;
+      }).join('');
+
+      renderEdit(tier, rows);
+    }
+
+    function renderEdit(tier, rows) {
+      const box = $('editRows');
+      if (box.contains(document.activeElement)) return;
+      box.innerHTML = rows.map((r) => `
+        <label class="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm">
+          <span class="text-slate-700">${r.p.name} <span class="text-xs text-slate-400">${TIER_NAMES[tier]}·${type === 'card' ? '카드' : '머니'}</span></span>
+          <span class="flex items-center gap-1"><input data-id="${r.p.id}" class="num h-9 w-20 rounded-lg border border-slate-300 bg-white px-2 text-right outline-none focus:border-brand-500" inputmode="decimal" value="${r.rate ?? ''}" placeholder="미확인" />%</span>
+        </label>`).join('');
+    }
+    $('editRows').addEventListener('input', (e) => {
+      const el = e.target; if (!el.dataset.id) return;
+      el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+      const k = key(el.dataset.id, Number($('tier').value));
+      if (el.value === '') delete overrides[k]; else overrides[k] = toNum(el.value);
+      update();
+    });
+    $('editRows').addEventListener('focusout', () => setTimeout(update, 0));
+
+    /* ===== 입력 처리 ===== */
+    $('sales').addEventListener('focus', (e) => e.target.select());
+    $('sales').addEventListener('input', (e) => { const raw = e.target.value.replace(/[^0-9]/g, ''); e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : ''; update(); });
+    $('linkRate').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/[^0-9.]/g, ''); update(); });
+    $('tier').addEventListener('change', update);
+    $('linkFee').addEventListener('change', update);
+    $('typeBtns').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) { type = b.dataset.t; update(); } });
+    update();
+  </script>
+</body>
+</html>

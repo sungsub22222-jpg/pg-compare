@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>영중소 우대수수료 소급 환급 계산기 - 신규 사업자 PG 수수료 돌려받기 | PG비교소</title>
+  <meta name="description" content="신규 사업자는 개업 후 몇 달간 일반 요율(3%대)로 PG 수수료를 내고, 반기 재산정 후 영세·중소로 선정되면 차액을 돌려받습니다. 월 카드매출·일반 요율·우대 요율·경과 개월 수로 예상 환급액(VAT 별도·포함)을 계산하세요." />
+  <meta name="keywords" content="영중소 환급, 카드수수료 환급, 신규가맹점 수수료 환급, PG 수수료 환급, 영세가맹점 소급 환급, 우대수수료 재산정, 반기 선정" />
+  <link rel="canonical" href="https://pg-compare.salesfather.workers.dev/refund-guide.html" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="PG비교소" />
+  <meta property="og:title" content="영중소 우대수수료 소급 환급 계산기" />
+  <meta property="og:description" content="개업 후 비싸게 낸 PG 수수료, 얼마나 돌려받을 수 있을까? 예상 환급액과 시기를 바로 확인." />
+  <meta property="og:url" content="https://pg-compare.salesfather.workers.dev/refund-guide.html" />
+  <meta property="og:image" content="https://pg-compare.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google AdSense: 승인 후 아래 주석 해제 + ca-pub ID 교체
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ol { list-style: decimal; padding-left: 1.25rem; }
+    .guide li + li { margin-top: .25rem; }
+    .ad-slot:empty { display: none; }
+  </style>
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "영중소 우대수수료 소급 환급 계산기",
+    "url": "https://pg-compare.salesfather.workers.dev/refund-guide.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://pg-compare.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "영중소 환급", "item": "https://pg-compare.salesfather.workers.dev/refund-guide.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "환급받으려면 따로 신청해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "별도 신청은 필요 없습니다. 카드사와 PG사가 반기마다 국세청 과세자료를 받아 영세·중소가맹점을 다시 선정하고, 신규 가맹점으로서 일반 요율을 냈던 기간의 차액을 자동으로 정산합니다. 다만 사업자 정보가 맞지 않으면 누락될 수 있으니 PG 가맹점 관리자 화면에서 등급과 환급 내역을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "환급금은 언제, 어디로 들어오나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "반기 선정 결과가 반영된 뒤 정산 계좌로 입금됩니다. 예를 들어 2026년 상반기에는 2월 14일부터 우대수수료율이 적용되었고, 직전 하반기 신규 가맹점의 환급 내역은 3월 말부터 조회할 수 있도록 안내되었습니다. PG사에 따라 원거래 정산과 별도로 입금되기도 하므로 정산 내역의 별도 입금 항목을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "개업 첫 반기에 폐업하면 환급을 못 받나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "신규 가맹점으로 개업했다가 같은 반기 안에 폐업한 경우에도 해당 기간 매출이 영세·중소 기준에 해당하면 환급 대상이 될 수 있습니다. 폐업 후에는 연락처와 계좌 정보가 바뀌기 쉬우니 카드사·PG사의 안내를 확인하고 환급 계좌를 유지해 두세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "환급액에 부가세도 포함되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "PG 수수료에는 부가세 10%가 붙어 청구되므로, 차액을 돌려받을 때도 수수료 차액과 그에 해당하는 부가세가 함께 조정되는 경우가 많습니다. 일반과세자는 차액분 세금계산서에 따라 매입세액이 조정되니 부가세 신고 때 함께 확인하세요. 계산기는 VAT 별도·포함 금액을 모두 보여 줍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "왜 처음부터 영세 요율을 적용하지 않나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "영세·중소 여부는 국세청에 신고된 매출 자료로 판단하는데, 새로 개업한 사업자는 아직 매출 자료가 없어 등급을 확인할 수 없습니다. 그래서 일단 일반 요율을 적용하고, 매출 자료가 확인되는 반기 재산정 때 등급을 반영하면서 그동안의 차액을 돌려주는 방식으로 운영됩니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-xs font-extrabold text-white">PG</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">PG비교소</span>
+      </a>
+      <nav class="hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex" aria-label="주요 메뉴">
+        <a href="index.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG 계산기</a>
+        <a href="bad-pg-checklist.html" data-nav class="rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">악덕PG 판별기</a>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">PG사별 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute left-0 top-full w-44 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="toss-payments.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-slate-100 hover:text-brand-600">가이드 <span class="text-xs">▾</span></button>
+          <div class="invisible absolute right-0 top-full w-48 rounded-xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <a href="simple-pay.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="block rounded-lg px-3 py-2 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+    <!-- 모바일 메뉴 -->
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden">
+      <div class="mx-auto max-w-5xl space-y-5 px-4 py-4 text-[15px]">
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">계산·진단</p>
+          <a href="index.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🧮 PG 수수료 계산기</a>
+          <a href="bad-pg-checklist.html" data-nav class="block rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">🚨 악덕PG 판별기</a>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">PG사별 정보</p>
+          <div class="grid grid-cols-2">
+            <a href="toss-payments.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">토스페이먼츠</a>
+            <a href="kg-inicis.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">KG이니시스</a>
+            <a href="nhn-kcp.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">NHN KCP</a>
+            <a href="nicepay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">나이스페이</a>
+          </div>
+        </div>
+        <div>
+          <p class="mb-1 text-xs font-semibold text-slate-400">가이드</p>
+          <div class="grid grid-cols-2">
+            <a href="simple-pay.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">간편결제</a>
+            <a href="pg-vs-van.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">PG vs 단말기</a>
+            <a href="refund-guide.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">영중소 환급</a>
+            <a href="virtual-account.html" data-nav class="rounded-lg px-3 py-2 text-slate-800 hover:bg-brand-50">가상계좌·기타</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
+          <a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="contact.html">문의</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <span>가이드</span><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">영중소 환급</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">💰 영중소 우대수수료 소급 환급 계산기</h1>
+      <p class="mt-3 text-slate-600">새로 개업하면 몇 달간은 <b>일반 요율</b>로 PG 수수료를 냅니다. 반기 재산정에서 영세·중소로 선정되면 그동안 더 낸 차액을 돌려받습니다. 얼마를 돌려받을지 계산해 보세요.</p>
+
+      <!-- ADSENSE_SLOT: top (계산기 상단) -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 카드매출</span>
+              <div class="relative"><input id="sales" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-12 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="1,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">만원</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">처음 적용된 일반 요율</span>
+              <div class="relative"><input id="general" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="3.4" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span></div>
+              <span class="mt-1 block text-xs text-slate-400">PG별 보통 3.2~3.5%</span></label>
+          </div>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-slate-700">실제 해당하는 연매출 구간</span>
+            <div id="tierBtns" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+          </div>
+
+          <label class="block"><span class="mb-1.5 flex items-baseline justify-between text-sm font-medium text-slate-700">우대 요율 <span id="rangeHint" class="text-xs font-normal text-slate-400"></span></span>
+            <div class="relative"><input id="target" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="1.6" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span></div>
+            <span class="mt-1 block text-xs text-slate-400">이용 중인 PG의 해당 구간 요율 (구간을 바꾸면 범위의 최저값이 자동 입력)</span></label>
+
+          <div>
+            <div class="mb-1.5 flex items-baseline justify-between">
+              <span class="text-sm font-medium text-slate-700">일반 요율로 낸 기간</span>
+              <span class="num text-lg font-bold text-brand-700"><span id="monthsLbl">6</span>개월</span>
+            </div>
+            <input id="months" type="range" min="1" max="8" step="1" value="6" class="w-full accent-brand-600" aria-label="경과 개월 수" />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-400"><span>1개월</span><span>보통 1~6개월 (최대 7~8개월)</span><span>8개월</span></div>
+          </div>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">개업(가입) 월 <span class="text-xs font-normal text-slate-400">(선택 · 환급 시기 추정)</span></span>
+            <input id="openMonth" type="month" value="2026-07" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" /></label>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-emerald-700 p-5 text-white shadow-sm">
+            <p class="text-sm text-emerald-100">예상 환급액 (VAT 포함)</p>
+            <p id="rRefundVat" class="num mt-1 text-3xl font-bold">0원</p>
+            <p class="mt-1 text-sm text-emerald-100">VAT 별도 <span id="rRefund" class="num font-semibold text-white">0원</span> · 요율 차이 <span id="rGap" class="num font-semibold text-white">0%p</span></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">계산 내역</h2>
+            <div id="detailRows"></div>
+          </div>
+
+          <div id="timeline" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"></div>
+        </div>
+      </div>
+
+      <!-- ADSENSE_SLOT: middle (결과 하단·본문 상단) -->
+      <div class="ad-slot my-8" data-ad-position="middle"></div>
+
+      <!-- ===== 본문 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">반기마다 자동으로 다시 정해지는 등급</h2>
+          <p>카드 수수료의 영세·중소 등급은 사업자가 신청하는 것이 아니라 <strong>국세청 과세자료를 바탕으로 매년 상반기·하반기 두 번 자동으로 다시 정해집니다.</strong> 연매출 3억 원 이하는 영세, 3억~30억 원은 중소1~3, 30억 원 초과는 일반입니다. 온라인 쇼핑몰도 PG의 하위가맹점으로서 같은 기준이 적용되고, PG사는 이 결과를 받아 가맹점 등급과 요율을 반영합니다.</p>
+          <p class="mt-3">실제 일정은 해마다 조금씩 다른데, 2026년 상반기에는 2월 14일부터 새 우대수수료율이 적용되었고 직전 하반기 신규 가맹점의 환급 내역은 3월 말부터 조회할 수 있도록 안내되었습니다. 보통 <strong>상반기 선정은 1~2월, 하반기 선정은 7~8월</strong> 무렵 이뤄진다고 생각하면 됩니다.</p>
+          <div class="mt-3 rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+            환급액(VAT 별도) = 월 카드매출 × 일반 요율로 낸 개월 수 × (일반 요율 − 우대 요율)<br />
+            <strong>환급액(VAT 포함) = 환급액(VAT 별도) × 1.1</strong>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">신규 창업자가 첫 몇 달간 3%대 요율을 내는 이유</h2>
+          <p>영세·중소 여부는 국세청에 신고된 매출로 판단하는데, 막 개업한 사업자는 아직 신고된 매출이 없습니다. 그래서 카드사와 PG사는 일단 <strong>일반 요율(PG 기준 3.2~3.5% 수준)</strong>을 적용하고, 다음 반기 재산정 때 실제 매출을 확인해 등급을 반영합니다. 이때 그동안 더 낸 수수료를 <strong>소급해서 돌려주는 것</strong>이 신규 가맹점 환급 제도입니다.</p>
+          <p class="mt-3">예를 들어 7월에 개업하면 다음 해 2월 중순 우대 요율이 적용될 때까지 약 7개월 이상 일반 요율을 낼 수 있습니다. 개업 초기에 정산 내역의 수수료가 높게 찍혀도 당황하지 말고, 환급 시기까지 기록을 잘 보관해 두세요.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">계산 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 영세 온라인몰, 월 카드매출 1,000만 원</h3>
+              <ul class="text-sm leading-6">
+                <li>일반 3.4%로 6개월 → 영세 1.6%로 재산정</li>
+                <li>1,000만 × 6개월 × 1.8%p = <strong>1,080,000원</strong> (VAT 별도)</li>
+                <li>VAT 포함 <strong>1,188,000원</strong> 환급</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 중소1 쇼핑몰, 월 카드매출 3,000만 원</h3>
+              <ul class="text-sm leading-6">
+                <li>일반 3.4%로 6개월 → 중소1 2.2%로 재산정</li>
+                <li>3,000만 × 6개월 × 1.2%p = <strong>2,160,000원</strong> (VAT 별도)</li>
+                <li>VAT 포함 <strong>2,376,000원</strong> 환급</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">보증보험 면제 한도와 환급금 확인 팁</h2>
+          <ul>
+            <li><b>보증보험 면제 한도 활용:</b> 신규 사업자는 PG사가 환불·미배송 위험에 대비해 보증보험을 요구하기도 합니다. 일부 PG는 일정 정산한도(예: 토스페이먼츠 1,000만 원)까지 보증보험을 면제하므로, 초기 비용을 줄이려면 면제 한도를 비교해 보세요.</li>
+            <li><b>정산 내역의 ‘별도 입금’ 확인:</b> 환급금은 원래 매출 정산과 섞이지 않고 별도 항목으로 입금되는 경우가 많습니다. PG 관리자 화면의 정산 내역에서 ‘수수료 차액 환급’ 같은 항목을 확인하세요.</li>
+            <li><b>세금계산서 조정 확인:</b> 차액분은 세금계산서로 조정되므로, 일반과세자는 부가세 신고 때 매입세액이 줄어드는 것을 반영해야 합니다.</li>
+            <li><b>매출 정보 일치:</b> 사업자등록번호, 대표자 정보, 정산 계좌가 국세청·PG사 정보와 일치해야 누락 없이 환급됩니다. 사업자 정보를 바꿨다면 PG사에도 알려 주세요.</li>
+            <li><b>오프라인 단말기도 함께:</b> 매장 카드단말기도 같은 원리로 환급되며, 여신금융협회 ‘가맹점 매출거래정보 통합조회 시스템’에서 확인할 수 있습니다. 단말기와 온라인의 수수료 차이는 <a href="pg-vs-van.html" class="text-brand-600 underline">PG vs 단말기</a>에서 비교하세요.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 환급받으려면 따로 신청해야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">별도 신청은 필요 없습니다. 카드사와 PG사가 반기마다 국세청 과세자료를 받아 영세·중소가맹점을 다시 선정하고, 신규 가맹점으로서 일반 요율을 냈던 기간의 차액을 자동으로 정산합니다. 다만 사업자 정보가 맞지 않으면 누락될 수 있으니 PG 가맹점 관리자 화면에서 등급과 환급 내역을 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 환급금은 언제, 어디로 들어오나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">반기 선정 결과가 반영된 뒤 정산 계좌로 입금됩니다. 예를 들어 2026년 상반기에는 2월 14일부터 우대수수료율이 적용되었고, 직전 하반기 신규 가맹점의 환급 내역은 3월 말부터 조회할 수 있도록 안내되었습니다. PG사에 따라 원거래 정산과 별도로 입금되기도 하므로 정산 내역의 별도 입금 항목을 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 개업 첫 반기에 폐업하면 환급을 못 받나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">신규 가맹점으로 개업했다가 같은 반기 안에 폐업한 경우에도 해당 기간 매출이 영세·중소 기준에 해당하면 환급 대상이 될 수 있습니다. 폐업 후에는 연락처와 계좌 정보가 바뀌기 쉬우니 카드사·PG사의 안내를 확인하고 환급 계좌를 유지해 두세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 환급액에 부가세도 포함되나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">PG 수수료에는 부가세 10%가 붙어 청구되므로, 차액을 돌려받을 때도 수수료 차액과 그에 해당하는 부가세가 함께 조정되는 경우가 많습니다. 일반과세자는 차액분 세금계산서에 따라 매입세액이 조정되니 부가세 신고 때 함께 확인하세요. 계산기는 VAT 별도·포함 금액을 모두 보여 줍니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 왜 처음부터 영세 요율을 적용하지 않나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">영세·중소 여부는 국세청에 신고된 매출 자료로 판단하는데, 새로 개업한 사업자는 아직 매출 자료가 없어 등급을 확인할 수 없습니다. 그래서 일단 일반 요율을 적용하고, 매출 자료가 확인되는 반기 재산정 때 등급을 반영하면서 그동안의 차액을 돌려주는 방식으로 운영됩니다.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          이 계산기는 월 카드매출이 일정하다고 가정한 단순 추정치입니다. 실제 환급액은 기간별 실제 매출, 결제수단(간편결제·해외카드 등) 구성, PG사별 우대 요율, 선정 기준일, 사업자 정보 일치 여부에 따라 달라집니다. 반기별 선정 일정과 환급 시기는 금융위원회·여신금융협회 발표와 이용 중인 PG사의 안내를 확인하세요.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div>
+          <p class="font-bold text-slate-800">PG비교소</p>
+          <p class="mt-1 leading-6">소상공인·온라인 사업자를 위한<br />PG 수수료 비교·계약 점검 도구</p>
+        </div>
+        <nav aria-label="계산·진단">
+          <p class="mb-2 font-semibold text-slate-700">계산·진단</p>
+          <ul class="space-y-1.5">
+            <li><a href="index.html" class="hover:text-slate-800">PG 수수료 계산기</a></li>
+            <li><a href="bad-pg-checklist.html" class="hover:text-slate-800">악덕PG 판별기</a></li>
+            <li><a href="refund-guide.html" class="hover:text-slate-800">영중소 환급</a></li>
+            <li><a href="pg-vs-van.html" class="hover:text-slate-800">PG vs 단말기</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="PG사별 정보">
+          <p class="mb-2 font-semibold text-slate-700">PG사별·결제수단</p>
+          <ul class="space-y-1.5">
+            <li><a href="toss-payments.html" class="hover:text-slate-800">토스페이먼츠</a></li>
+            <li><a href="kg-inicis.html" class="hover:text-slate-800">KG이니시스</a></li>
+            <li><a href="nhn-kcp.html" class="hover:text-slate-800">NHN KCP</a></li>
+            <li><a href="nicepay.html" class="hover:text-slate-800">나이스페이</a></li>
+            <li><a href="simple-pay.html" class="hover:text-slate-800">간편결제</a></li>
+            <li><a href="virtual-account.html" class="hover:text-slate-800">가상계좌·기타</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="사이트 정보">
+          <p class="mb-2 font-semibold text-slate-700">사이트 정보</p>
+          <ul class="space-y-1.5">
+            <li><a href="about.html" class="hover:text-slate-800">소개</a></li>
+            <li><a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a></li>
+            <li><a href="terms.html" class="hover:text-slate-800">이용약관</a></li>
+            <li><a href="contact.html" class="hover:text-slate-800">문의</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mt-8 text-xs leading-relaxed text-slate-400">PG비교소는 특정 PG사와 제휴·대리 관계가 없는 정보 제공 사이트입니다. 표시된 수수료는 공개 자료·제휴 조건을 바탕으로 한 참고치이며, 실제 요율과 계약 조건은 업종·매출·심사 결과에 따라 달라집니다. 계약 전 각 PG사의 공식 안내와 계약서를 반드시 확인하세요.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> PG비교소. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    /* ===== 공통: 모바일 메뉴 + 현재 페이지 표시 ===== */
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      const here = (location.pathname.split('/').pop() || 'index.html');
+      document.querySelectorAll('a[data-nav]').forEach((a) => {
+        if (a.getAttribute('href') === here) { a.classList.add('text-brand-700', 'font-semibold', 'bg-brand-50'); a.setAttribute('aria-current', 'page'); }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    /* ===== 구간별 PG 우대 요율 범위 (VAT 별도, %) — 변경 시 여기만 수정 ===== */
+    const TIERS = [
+      { name: '영세', desc: '~3억', range: [1.6, 1.9] },
+      { name: '중소1', desc: '3~5억', range: [2.2, 2.6] },
+      { name: '중소2', desc: '5~10억', range: [2.3, 2.8] },
+      { name: '중소3', desc: '10~30억', range: [2.6, 3.0] },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-emerald-700' : 'text-slate-900'}">${value}</span>
+      </div>`;
+
+    let tier = 0;
+    function renderTiers() {
+      $('tierBtns').innerHTML = TIERS.map((t, i) => `
+        <button type="button" data-i="${i}" class="h-14 rounded-xl border px-2 text-sm font-semibold leading-tight transition ${i === tier ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-300'}">
+          ${t.name}<br /><span class="text-[11px] font-normal">${t.desc} · ${t.range[0]}~${t.range[1]}%</span></button>`).join('');
+      $('rangeHint').textContent = `${TIERS[tier].name} 범위 ${TIERS[tier].range[0]}~${TIERS[tier].range[1]}%`;
+    }
+
+    // 개업 월 → 다음 반기 우대 적용·환급 시기 추정 (상반기 2월 중순 적용, 하반기 8월 중순 적용 가정)
+    function timeline(ym) {
+      const [y, m] = String(ym).split('-').map(Number);
+      if (!y || !m) return null;
+      const apply = m <= 6 ? { y, m: 8 } : { y: y + 1, m: 2 };
+      const refund = { y: apply.y, m: apply.m + 1 };
+      const months = (apply.y - y) * 12 + (apply.m - m) + 0.5; // 개업 월 초 ~ 적용 월 중순
+      return { apply, refund, months };
+    }
+
+    function update() {
+      const sales = val('sales') * 1e4, general = val('general'), target = val('target'), months = Number($('months').value);
+      $('monthsLbl').textContent = months;
+      const gap = Math.max(general - target, 0);
+      const refund = sales * months * gap / 100, refundVat = refund * 1.1;
+      const paid = sales * months * general / 100, should = sales * months * target / 100;
+
+      $('rRefundVat').textContent = won(refundVat);
+      $('rRefund').textContent = won(refund);
+      $('rGap').textContent = `${gap.toFixed(2)}%p`;
+
+      $('detailRows').innerHTML =
+        row('일반 요율 기간 카드매출', won(sales * months), { sub: `(${months}개월)` })
+        + row(`낸 수수료 (${general}%)`, won(paid), { sub: '(VAT 별도)' })
+        + row(`원래 냈어야 할 수수료 (${target}%)`, won(should), { sub: '(VAT 별도)' })
+        + row('차액 (VAT 별도)', won(refund))
+        + row('부가세 10%', won(refundVat - refund))
+        + row('예상 환급액 (VAT 포함)', won(refundVat), { strong: true })
+        + (target >= general ? '<p class="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">우대 요율이 일반 요율보다 높거나 같아 환급액이 없습니다. 요율을 확인하세요.</p>' : '');
+
+      const tl = timeline($('openMonth').value);
+      $('timeline').innerHTML = tl ? `
+        <h2 class="font-semibold text-slate-900">예상 일정 (개업 ${$('openMonth').value.replace('-', '년 ')}월 기준)</h2>
+        <ol class="mt-3 space-y-3 text-sm">
+          <li class="flex gap-3"><span class="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full bg-slate-400"></span><span><b>개업~우대 적용 전:</b> 일반 요율 적용 (약 ${Math.round(tl.months)}개월)</span></li>
+          <li class="flex gap-3"><span class="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500"></span><span><b>${tl.apply.y}년 ${tl.apply.m}월 중순 무렵:</b> 반기 재산정, 우대 요율 적용 시작</span></li>
+          <li class="flex gap-3"><span class="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500"></span><span><b>${tl.refund.y}년 ${tl.refund.m}월 이후:</b> 차액 환급 입금·조회 (PG사별로 다름)</span></li>
+        </ol>
+        <button id="applyMonths" type="button" class="mt-4 w-full rounded-xl border border-slate-300 py-2 text-sm font-semibold text-slate-700 hover:border-brand-300">이 기간(${Math.min(Math.round(tl.months), 8)}개월)으로 계산하기</button>
+        <p class="mt-2 text-[11px] leading-4 text-slate-400">실제 선정·환급 일정은 해마다 금융당국 발표에 따라 달라집니다.</p>` : '';
+      const btn = $('applyMonths');
+      if (btn) btn.onclick = () => { $('months').value = Math.min(Math.max(Math.round(tl.months), 1), 8); update(); };
+    }
+
+    $('tierBtns').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-i]'); if (!b) return;
+      tier = Number(b.dataset.i); $('target').value = TIERS[tier].range[0]; renderTiers(); update();
+    });
+    document.querySelectorAll('input[data-num], input[data-dec]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        if (el.hasAttribute('data-num')) { const raw = el.value.replace(/[^0-9]/g, ''); el.value = raw ? Number(raw).toLocaleString('ko-KR') : ''; }
+        else el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        update();
+      });
+    });
+    $('months').addEventListener('input', update);
+    $('openMonth').addEventListener('input', update);
+    renderTiers();
+    update();
+  </script>
+</body>
+</html>
